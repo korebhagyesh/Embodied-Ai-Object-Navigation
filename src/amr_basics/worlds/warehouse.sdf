@@ -1,0 +1,3120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="warehouse">
+    <gravity>0 0 -9.81</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.8 0.8 0.8 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 8 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="floor">
+        <pose>0 0 -0.05 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>12.4 10.4 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>12.4 10.4 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.62 0.65 1</ambient>
+            <diffuse>0.6 0.62 0.65 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="north_wall">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="wall">
+        <pose>0 5 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>12.2 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>12.2 0.15 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.82 1</ambient>
+            <diffuse>0.85 0.85 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="south_wall">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="wall">
+        <pose>0 -5 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>12.2 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>12.2 0.15 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.82 1</ambient>
+            <diffuse>0.85 0.85 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="east_wall">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="wall">
+        <pose>6 0 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.15 10.0 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.15 10.0 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.82 1</ambient>
+            <diffuse>0.85 0.85 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="west_wall">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="wall">
+        <pose>-6 0 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.15 10.0 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.15 10.0 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.82 1</ambient>
+            <diffuse>0.85 0.85 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_a">
+      <static>true</static>
+      <pose>-2.75 2.4 0 0 0 0</pose>
+      <link name="post_0_0">
+        <pose>-1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_0_1">
+        <pose>-1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_0">
+        <pose>1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_1">
+        <pose>1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_0">
+        <pose>0 0 0.08 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_1">
+        <pose>0 0 0.65 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_2">
+        <pose>0 0 1.22 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_0">
+        <pose>-1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_1">
+        <pose>0 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_background">
+          <pose>0 -0.377 0 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.32 0.002 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>1 1 1 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_0">
+          <pose>-0.1 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_1">
+          <pose>-0.06 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_2">
+          <pose>-0.02 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_3">
+          <pose>0.02 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_4">
+          <pose>0.06 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_5">
+          <pose>0.1 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_0">
+          <pose>-0.1 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_1">
+          <pose>-0.06 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_2">
+          <pose>-0.02 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_3">
+          <pose>0.02 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_4">
+          <pose>0.06 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_5">
+          <pose>0.1 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_0">
+          <pose>-0.1 -0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_5">
+          <pose>0.1 -0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_0">
+          <pose>-0.1 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_2">
+          <pose>-0.02 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_3">
+          <pose>0.02 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_5">
+          <pose>0.1 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_0">
+          <pose>-0.1 -0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_2">
+          <pose>-0.02 -0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_4">
+          <pose>0.06 -0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_5">
+          <pose>0.1 -0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_0">
+          <pose>-0.1 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_1">
+          <pose>-0.06 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_2">
+          <pose>-0.02 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_3">
+          <pose>0.02 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_4">
+          <pose>0.06 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_5">
+          <pose>0.1 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_2">
+        <pose>1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_0">
+        <pose>-1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_1">
+        <pose>0 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_2">
+        <pose>1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_b">
+      <static>true</static>
+      <pose>2.75 2.4 0 0 0 0</pose>
+      <link name="post_0_0">
+        <pose>-1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_0_1">
+        <pose>-1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_0">
+        <pose>1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_1">
+        <pose>1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_0">
+        <pose>0 0 0.08 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_1">
+        <pose>0 0 0.65 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_2">
+        <pose>0 0 1.22 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_0">
+        <pose>-1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_1">
+        <pose>0 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_background">
+          <pose>0 -0.377 0 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.32 0.002 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>1 1 1 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_0">
+          <pose>-0.1 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_1">
+          <pose>-0.06 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_2">
+          <pose>-0.02 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_3">
+          <pose>0.02 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_4">
+          <pose>0.06 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_5">
+          <pose>0.1 -0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_0">
+          <pose>-0.1 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_1">
+          <pose>-0.06 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_2">
+          <pose>-0.02 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_5">
+          <pose>0.1 -0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_0">
+          <pose>-0.1 -0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_1">
+          <pose>-0.06 -0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_2">
+          <pose>-0.02 -0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_5">
+          <pose>0.1 -0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_0">
+          <pose>-0.1 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_1">
+          <pose>-0.06 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_2">
+          <pose>-0.02 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_4">
+          <pose>0.06 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_5">
+          <pose>0.1 -0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_0">
+          <pose>-0.1 -0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_3">
+          <pose>0.02 -0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_5">
+          <pose>0.1 -0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_0">
+          <pose>-0.1 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_1">
+          <pose>-0.06 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_2">
+          <pose>-0.02 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_3">
+          <pose>0.02 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_4">
+          <pose>0.06 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_5">
+          <pose>0.1 -0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_2">
+        <pose>1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_0">
+        <pose>-1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_1">
+        <pose>0 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_2">
+        <pose>1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_c">
+      <static>true</static>
+      <pose>-2.75 -2.4 0 0 0 0</pose>
+      <link name="post_0_0">
+        <pose>-1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_0_1">
+        <pose>-1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_0">
+        <pose>1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_1">
+        <pose>1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_0">
+        <pose>0 0 0.08 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_1">
+        <pose>0 0 0.65 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_2">
+        <pose>0 0 1.22 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_0">
+        <pose>-1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_1">
+        <pose>0 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_background">
+          <pose>0 0.377 0 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.32 0.002 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>1 1 1 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_0">
+          <pose>0.1 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_1">
+          <pose>0.06 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_2">
+          <pose>0.02 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_3">
+          <pose>-0.02 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_4">
+          <pose>-0.06 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_5">
+          <pose>-0.1 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_0">
+          <pose>0.1 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_2">
+          <pose>0.02 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_3">
+          <pose>-0.02 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_5">
+          <pose>-0.1 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_0">
+          <pose>0.1 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_2">
+          <pose>0.02 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_3">
+          <pose>-0.02 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_5">
+          <pose>-0.1 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_0">
+          <pose>0.1 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_1">
+          <pose>0.06 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_3">
+          <pose>-0.02 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_4">
+          <pose>-0.06 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_5">
+          <pose>-0.1 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_0">
+          <pose>0.1 0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_1">
+          <pose>0.06 0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_4">
+          <pose>-0.06 0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_5">
+          <pose>-0.1 0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_0">
+          <pose>0.1 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_1">
+          <pose>0.06 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_2">
+          <pose>0.02 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_3">
+          <pose>-0.02 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_4">
+          <pose>-0.06 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_5">
+          <pose>-0.1 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_2">
+        <pose>1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_0">
+        <pose>-1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_1">
+        <pose>0 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_2">
+        <pose>1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_d">
+      <static>true</static>
+      <pose>2.75 -2.4 0 0 0 0</pose>
+      <link name="post_0_0">
+        <pose>-1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_0_1">
+        <pose>-1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_0">
+        <pose>1.55 -0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="post_1_1">
+        <pose>1.55 0.41 0.7 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.3 0.35 1</ambient>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_0">
+        <pose>0 0 0.08 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_1">
+        <pose>0 0 0.65 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="shelf_2">
+        <pose>0 0 1.22 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.4 1.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.68 1</ambient>
+            <diffuse>0.65 0.65 0.68 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_0">
+        <pose>-1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_1">
+        <pose>0 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_background">
+          <pose>0 0.377 0 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.32 0.002 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>1 1 1 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_0">
+          <pose>0.1 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_1">
+          <pose>0.06 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_2">
+          <pose>0.02 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_3">
+          <pose>-0.02 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_4">
+          <pose>-0.06 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_0_5">
+          <pose>-0.1 0.3795 0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_0">
+          <pose>0.1 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_1">
+          <pose>0.06 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_3">
+          <pose>-0.02 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_1_5">
+          <pose>-0.1 0.3795 0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_0">
+          <pose>0.1 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_1">
+          <pose>0.06 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_3">
+          <pose>-0.02 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_4">
+          <pose>-0.06 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_2_5">
+          <pose>-0.1 0.3795 0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_0">
+          <pose>0.1 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_2">
+          <pose>0.02 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_3">
+          <pose>-0.02 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_3_5">
+          <pose>-0.1 0.3795 -0.02 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_0">
+          <pose>0.1 0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_4">
+          <pose>-0.06 0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_4_5">
+          <pose>-0.1 0.3795 -0.06 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_0">
+          <pose>0.1 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_1">
+          <pose>0.06 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_2">
+          <pose>0.02 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_3">
+          <pose>-0.02 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_4">
+          <pose>-0.06 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <visual name="inventory_marker_5_5">
+          <pose>-0.1 0.3795 -0.1 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.0401 0.002 0.0401</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_0_2">
+        <pose>1.05 0 0.33 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_0">
+        <pose>-1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_1">
+        <pose>0 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="cargo_1_2">
+        <pose>1.05 0 0.9 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.85 0.75 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.4 0.18 1</ambient>
+            <diffuse>0.65 0.4 0.18 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pallet_cargo_0">
+      <static>true</static>
+      <pose>4.8 -1.0 0 0 0 0</pose>
+      <link name="cargo">
+        <pose>0 0 0.325 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.8 0.8 0.65</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.8 0.8 0.65</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.7 0.45 0.2 1</ambient>
+            <diffuse>0.7 0.45 0.2 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pallet_cargo_1">
+      <static>true</static>
+      <pose>4.8 1.0 0 0 0 0</pose>
+      <link name="cargo">
+        <pose>0 0 0.325 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.8 0.8 0.65</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.8 0.8 0.65</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.7 0.45 0.2 1</ambient>
+            <diffuse>0.7 0.45 0.2 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

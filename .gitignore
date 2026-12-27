@@ -1,0 +1,17 @@
+# ROS 2 generated files
+/build/
+/install/
+/log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Runtime data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/reports/

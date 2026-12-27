@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+
+<robot name="warehouse_robot">
+
+  <!-- Materials -->
+
+  <material name="blue">
+    <color rgba="0.15 0.35 0.75 1"/>
+  </material>
+
+  <material name="black">
+    <color rgba="0.08 0.08 0.08 1"/>
+  </material>
+
+  <!-- Ground reference frame -->
+
+  <link name="base_footprint"/>
+
+  <!-- Robot chassis -->
+
+  <link name="base_link">
+
+    <visual>
+      <geometry>
+        <box size="0.34 0.24 0.06"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+
+  </link>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.075"/>
+  </joint>
+
+  <!-- Left wheel -->
+
+  <link name="left_wheel">
+
+    <visual>
+      <origin rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.035"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.15 -0.025"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Right wheel -->
+
+  <link name="right_wheel">
+
+    <visual>
+      <origin rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.035"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.15 -0.025"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Rear caster wheel -->
+
+  <link name="caster_wheel">
+
+    <visual>
+      <geometry>
+        <sphere radius="0.02"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+  </link>
+
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_wheel"/>
+    <origin xyz="-0.13 0 -0.055"/>
+  </joint>
+
+</robot>
