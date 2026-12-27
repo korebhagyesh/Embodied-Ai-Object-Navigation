@@ -1,0 +1,5 @@
+condition,known_targets,baseline_recall,contour_recall,ml_assisted_recall,ml_region_recall,baseline_ms,contour_ms,ml_ms
+clean,19,100.0,100.0,100.0,94.74,5.11,15.72,10.34
+low_light,19,100.0,100.0,100.0,100.0,20.86,105.26,92.52
+motion_blur,19,52.63,52.63,52.63,94.74,3.42,15.55,11.78
+low_resolution,19,94.74,100.0,100.0,100.0,3.07,15.82,9.18

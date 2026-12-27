@@ -1,0 +1,246 @@
+[
+  {
+    "id": 1,
+    "created_at": "2026-12-27T14:55:31.170799+00:00",
+    "component": "MOTOR-001",
+    "expected_rack": "rack_a",
+    "actual_rack": "rack_a",
+    "status": "CORRECT_LOCATION",
+    "details": {
+      "component": "MOTOR-001",
+      "expected_rack": "rack_a",
+      "actual_rack": "rack_a",
+      "status": "CORRECT_LOCATION",
+      "strategy": "targeted",
+      "visited_racks": [
+        "rack_a"
+      ],
+      "search_seconds": 35.99,
+      "search_distance_m": 2.915,
+      "total_distance_m": 5.613,
+      "returned_home": true,
+      "detection": {
+        "marker_id": 1,
+        "component": "MOTOR-001",
+        "depth_m": 1.076,
+        "map_x": -2.707,
+        "map_y": 1.928,
+        "map_z": 0.331
+      },
+      "evidence": "reports/evidence/MOTOR-001_1798383311898994493.png"
+    },
+    "published_evidence": "docs/media/mission_1.png"
+  },
+  {
+    "id": 2,
+    "created_at": "2026-12-27T15:06:30.024240+00:00",
+    "component": "MOTOR-001",
+    "expected_rack": "rack_a",
+    "actual_rack": "rack_c",
+    "status": "MISPLACED",
+    "details": {
+      "component": "MOTOR-001",
+      "expected_rack": "rack_a",
+      "actual_rack": "rack_c",
+      "status": "MISPLACED",
+      "strategy": "targeted",
+      "visited_racks": [
+        "rack_a",
+        "rack_c"
+      ],
+      "search_seconds": 67.5,
+      "search_distance_m": 4.378,
+      "total_distance_m": 7.37,
+      "returned_home": true,
+      "detection": {
+        "marker_id": 1,
+        "component": "MOTOR-001",
+        "depth_m": 1.397,
+        "map_x": -2.559,
+        "map_y": -2.072,
+        "map_z": 0.332
+      },
+      "evidence": null
+    }
+  },
+  {
+    "id": 3,
+    "created_at": "2026-12-27T15:27:17.669516+00:00",
+    "component": "MOTOR-001",
+    "expected_rack": "rack_a",
+    "actual_rack": "rack_c",
+    "status": "MISPLACED",
+    "details": {
+      "component": "MOTOR-001",
+      "expected_rack": "rack_a",
+      "actual_rack": "rack_c",
+      "status": "MISPLACED",
+      "strategy": "targeted",
+      "visited_racks": [
+        "rack_a",
+        "rack_c"
+      ],
+      "search_seconds": 74.18,
+      "search_distance_m": 4.291,
+      "total_distance_m": 7.062,
+      "returned_home": true,
+      "detection": {
+        "marker_id": 1,
+        "component": "MOTOR-001",
+        "depth_m": 1.265,
+        "map_x": -2.683,
+        "map_y": -2.053,
+        "map_z": 0.332
+      },
+      "evidence": "reports/evidence/MOTOR-001_1798385218671053962.png"
+    },
+    "published_evidence": "docs/media/mission_3.png"
+  },
+  {
+    "id": 4,
+    "created_at": "2026-12-27T15:31:32.124292+00:00",
+    "component": "MOTOR-001",
+    "expected_rack": "rack_a",
+    "actual_rack": null,
+    "status": "NAVIGATION_FAILED",
+    "details": {
+      "component": "MOTOR-001",
+      "expected_rack": "rack_a",
+      "actual_rack": null,
+      "status": "NAVIGATION_FAILED",
+      "strategy": "systematic",
+      "visited_racks": [
+        "rack_a"
+      ],
+      "search_seconds": 1.96,
+      "search_distance_m": 0.0,
+      "total_distance_m": 0.0,
+      "returned_home": false,
+      "detection": null,
+      "evidence": null
+    }
+  },
+  {
+    "id": 5,
+    "created_at": "2026-12-27T15:40:39.250280+00:00",
+    "component": "MOTOR-001",
+    "expected_rack": "rack_a",
+    "actual_rack": "rack_c",
+    "status": "MISPLACED",
+    "details": {
+      "component": "MOTOR-001",
+      "expected_rack": "rack_a",
+      "actual_rack": "rack_c",
+      "status": "MISPLACED",
+      "strategy": "systematic",
+      "visited_racks": [
+        "rack_a",
+        "rack_b",
+        "rack_c"
+      ],
+      "search_seconds": 136.73,
+      "search_distance_m": 13.814,
+      "total_distance_m": 16.595,
+      "returned_home": true,
+      "detection": {
+        "marker_id": 1,
+        "component": "MOTOR-001",
+        "depth_m": 1.212,
+        "map_x": -2.61,
+        "map_y": -2.04,
+        "map_z": 0.332
+      },
+      "evidence": "reports/evidence/MOTOR-001_1798386020165954799.png"
+    },
+    "published_evidence": "docs/media/mission_5.png"
+  },
+  {
+    "id": 6,
+    "created_at": "2026-12-27T16:03:26.798025+00:00",
+    "component": "MOTOR-001",
+    "expected_rack": "rack_a",
+    "actual_rack": "rack_c",
+    "status": "MISPLACED",
+    "details": {
+      "component": "MOTOR-001",
+      "expected_rack": "rack_a",
+      "actual_rack": "rack_c",
+      "status": "MISPLACED",
+      "strategy": "targeted",
+      "visited_racks": [
+        "rack_a",
+        "rack_c"
+      ],
+      "search_seconds": 184.65,
+      "search_distance_m": 1.384,
+      "total_distance_m": 4.391,
+      "returned_home": true,
+      "detection": {
+        "marker_id": 1,
+        "component": "MOTOR-001",
+        "depth_m": 1.341,
+        "map_x": -2.649,
+        "map_y": -2.048,
+        "map_z": 0.334
+      },
+      "evidence": "reports/evidence/MOTOR-001_1798387387297066881.png"
+    },
+    "published_evidence": "docs/media/mission_6.png"
+  },
+  {
+    "id": 7,
+    "created_at": "2026-12-27T16:35:14.799677+00:00",
+    "component": "GEARBOX-004",
+    "expected_rack": "rack_d",
+    "actual_rack": null,
+    "status": "LOCALIZATION_UNCONFIRMED",
+    "details": {
+      "component": "GEARBOX-004",
+      "expected_rack": "rack_d",
+      "actual_rack": null,
+      "status": "LOCALIZATION_UNCONFIRMED",
+      "strategy": "targeted",
+      "visited_racks": [
+        "rack_d"
+      ],
+      "search_seconds": 20.11,
+      "search_distance_m": 0.0,
+      "total_distance_m": 2.628,
+      "returned_home": true,
+      "detection": null,
+      "evidence": null
+    }
+  },
+  {
+    "id": 8,
+    "created_at": "2026-12-27T16:44:29.691224+00:00",
+    "component": "GEARBOX-004",
+    "expected_rack": "rack_d",
+    "actual_rack": "rack_d",
+    "status": "CORRECT_LOCATION",
+    "details": {
+      "component": "GEARBOX-004",
+      "expected_rack": "rack_d",
+      "actual_rack": "rack_d",
+      "status": "CORRECT_LOCATION",
+      "strategy": "targeted",
+      "visited_racks": [
+        "rack_d"
+      ],
+      "search_seconds": 23.86,
+      "search_distance_m": 2.615,
+      "total_distance_m": 5.354,
+      "returned_home": true,
+      "detection": {
+        "marker_id": 4,
+        "component": "GEARBOX-004",
+        "depth_m": 1.087,
+        "map_x": 2.713,
+        "map_y": -1.966,
+        "map_z": 0.333
+      },
+      "evidence": "reports/evidence/GEARBOX-004_1798389837362628529.png"
+    },
+    "published_evidence": "docs/media/mission_8.png"
+  }
+]
